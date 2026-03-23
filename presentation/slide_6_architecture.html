@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitetura de Componentes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header {
+            padding: 50px 80px 40px;
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            color: #334155;
+        }
+
+        .content {
+            flex: 1;
+            padding: 50px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .hierarchy-section {
+            border: 2px solid #0F172A;
+            padding: 30px;
+            background: #F1F5F9;
+        }
+
+        .hierarchy-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #0F172A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #2563EB;
+        }
+
+        .hierarchy-tree {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #0F172A;
+            line-height: 1.8;
+        }
+
+        .components-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .component-card {
+            border: 2px solid #0F172A;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .component-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563EB;
+            border: 2px solid #0F172A;
+            flex-shrink: 0;
+        }
+
+        .component-info {
+            flex: 1;
+        }
+
+        .component-name {
+            font-size: 14px;
+            font-weight: 900;
+            color: #0F172A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .component-description {
+            font-size: 12px;
+            font-weight: 400;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: #2563EB;
+            font-weight: 900;
+        }
+
+        .success {
+            color: #10B981;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="title">Arquitetura de Componentes</div>
+            <div class="subtitle">Estrutura Hierárquica e Responsabilidades</div>
+        </div>
+
+        <div class="content">
+            <div class="hierarchy-section">
+                <div class="hierarchy-title">Hierarquia de Componentes</div>
+                <div class="hierarchy-tree">
+App (raiz)<br>
+└── Home (página)<br>
+    ├── Stats Cards<br>
+    │   ├── Card Total<br>
+    │   ├── Card Ativas<br>
+    │   ├── Card Concluídas<br>
+    │   └── Card Créditos<br>
+    ├── CourseFilter<br>
+    │   ├── Botões Status<br>
+    │   └── Botões Ordenação<br>
+    └── CourseCard (×6)<br>
+        ├── Badge Status<br>
+        ├── Informações<br>
+        └── Barra Progresso
+                </div>
+            </div>
+
+            <div class="components-section">
+                <div class="component-card">
+                    <div class="component-icon"></div>
+                    <div class="component-info">
+                        <div class="component-name">CourseCard</div>
+                        <div class="component-description">
+                            Componente <span class="highlight">reutilizável</span> que exibe uma disciplina individual. Recebe props: título, professor, estudantes, status, créditos. Renderiza badge colorida, ícones com informações e barra de progresso. Dispara callback ao ser clicado.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component-card">
+                    <div class="component-icon"></div>
+                    <div class="component-info">
+                        <div class="component-name">CourseFilter</div>
+                        <div class="component-description">
+                            Gerencia <span class="highlight">filtros de status</span> e ordenação. Mantém estado local dos filtros e notifica o componente pai via callback. Renderiza botões para cada opção com estado visual indicando qual está selecionado.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component-card">
+                    <div class="component-icon"></div>
+                    <div class="component-info">
+                        <div class="component-name">Home (Página)</div>
+                        <div class="component-description">
+                            Orquestra toda a aplicação. Gerencia <span class="success">estado global</span> (disciplinas, filtros, seleção, modo visualização). Compõe todos os componentes menores e implementa lógica de filtragem e ordenação.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

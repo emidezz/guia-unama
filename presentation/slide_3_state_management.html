@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Estado com React Hooks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header {
+            padding: 50px 80px 40px; /* reduced bottom padding to remove overflow */
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            color: #334155;
+        }
+
+        .content {
+            flex: 1;
+            padding: 50px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #0F172A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #2563EB;
+        }
+
+        .section-content {
+            font-size: 14px;
+            font-weight: 400;
+            color: #334155;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .code-block {
+            background: #F1F5F9;
+            border: 2px solid #0F172A;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #0F172A;
+            line-height: 1.5;
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        .keyword {
+            color: #2563EB;
+            font-weight: 900;
+        }
+
+        .string {
+            color: #10B981;
+        }
+
+        .highlight {
+            color: #2563EB;
+            font-weight: 900;
+        }
+
+        .success {
+            color: #10B981;
+            font-weight: 900;
+        }
+
+        .left-column {
+            border-right: 2px solid #0F172A;
+            padding-right: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="title">Gerenciamento de Estado</div>
+            <div class="subtitle">React Hooks: useState e useEffect</div>
+        </div>
+
+        <div class="content">
+            <div class="left-column">
+                <div class="section">
+                    <div class="section-title">O Hook useState</div>
+                    <div class="section-content">
+                        O <span class="highlight">useState</span> é o hook fundamental para gerenciar estado em componentes funcionais. Retorna um array com dois elementos: o valor do estado atual e uma função para atualizar esse estado.
+                    </div>
+                    <div class="code-block">
+const [courses, setCourses] = useState([])
+const [filters, setFilters] = useState({})
+const [selected, setSelected] = useState(null)
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">O Hook useEffect</div>
+                    <div class="section-content">
+                        O <span class="highlight">useEffect</span> permite executar efeitos colaterais. O array de dependências garante que o efeito só execute quando essas dependências mudam.
+                    </div>
+                    <div class="code-block">
+useEffect(() => {
+  console.log("Filtros:", filters)
+}, [filters])
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="section">
+                    <div class="section-title">Imutabilidade</div>
+                    <div class="section-content">
+                        React depende da imutabilidade para detectar mudanças. Ao invés de modificar um objeto, criamos um novo objeto com o <span class="highlight">spread operator</span>.
+                    </div>
+                    <div class="code-block">
+// ❌ Mutação direta (errado)
+filters.status = "active"
+
+// ✓ Imutável (correto)
+const updated = {
+  ...filters,
+  status: "active"
+}
+setFilters(updated)
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Performance</div>
+                    <div class="section-content">
+                        Cada mudança de estado dispara uma re-renderização. React compara o novo estado com o anterior e atualiza apenas o que mudou no DOM.
+                    </div>
+                    <div class="code-block">
+Estado muda → Re-renderização
+Virtual DOM compara
+Apenas mudanças → DOM real
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

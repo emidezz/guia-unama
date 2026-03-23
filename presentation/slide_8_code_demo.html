@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração de Código - Estrutura JavaScript</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header {
+            /* keep top padding (title consistency) */
+            padding: 50px 80px 24px; /* reduced bottom padding */
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            color: #334155;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px 80px; /* reduced vertical padding */
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* tighter gaps between examples */
+            overflow-y: auto;
+        }
+
+        .example {
+            border: 2px solid #0F172A;
+            padding: 12px; /* reduced inner padding */
+        }
+
+        .example-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #0F172A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px; /* reduced margin */
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2563EB;
+        }
+
+        .example-description {
+            font-size: 13px;
+            font-weight: 400;
+            color: #334155;
+            line-height: 1.5;
+            margin-bottom: 8px; /* reduced margin */
+        }
+
+        .code-block {
+            background: #F1F5F9;
+            border: 2px solid #0F172A;
+            padding: 8px; /* reduced padding */
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #0F172A;
+            line-height: 1.4;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            color: #2563EB;
+            font-weight: 900;
+        }
+
+        .success {
+            color: #10B981;
+            font-weight: 900;
+        }
+
+        .comment {
+            color: #6B7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="title">Demonstração de Código</div>
+            <div class="subtitle">Estruturas JavaScript Avançadas</div>
+        </div>
+
+        <div class="content">
+            <div class="example">
+                <div class="example-title">Exemplo 1: Arrow Function com Filtragem</div>
+                <div class="example-description">
+                    Demonstra: <span class="highlight">arrow function</span>, <span class="highlight">desestruturação</span>, <span class="highlight">filter</span>, <span class="highlight">sort</span>, <span class="highlight">operador ternário</span>
+                </div>
+                <div class="code-block">
+const getFilteredAndSortedCourses = (): Course[] => {
+  const { status, sortBy } = filters <span class="comment">// Desestruturação</span>
+  
+  let filtered = courses.<span class="highlight">filter</span>((course) =>
+    status === "all" ? true : course.status === status
+  )
+  
+  filtered = filtered.<span class="highlight">sort</span>((a, b) => {
+    switch(sortBy) {
+      case "name": return a.title.localeCompare(b.title)
+      case "professor": return a.professor.localeCompare(b.professor)
+      case "students": return b.students - a.students
+    }
+  })
+  return filtered
+}
+                </div>
+            </div>
+
+            <div class="example">
+                <div class="example-title">Exemplo 2: Renderização Condicional com Ternário</div>
+                <div class="example-description">
+                    Demonstra: <span class="highlight">operador ternário</span>, <span class="highlight">array method map</span>, <span class="highlight">renderização condicional</span>
+                </div>
+                <div class="code-block">
+&lt;div className={
+  viewMode === "grid"
+    ? "grid grid-cols-1 md:grid-cols-2 gap-4"
+    : "space-y-4"
+}&gt;
+  {filteredCourses.<span class="highlight">map</span>((course) => (
+    &lt;CourseCard
+      key={course.id}
+      title={course.title}
+      onSelect={() => setSelectedCourse(course)}
+    /&gt;
+  ))}
+&lt;/div&gt;
+                </div>
+            </div>
+
+            <div class="example">
+                <div class="example-title">Exemplo 3: useState para Gerenciamento de Estado</div>
+                <div class="example-description">
+                    Demonstra: <span class="highlight">useState hook</span>, <span class="highlight">spread operator</span>, <span class="highlight">optional chaining</span>, <span class="highlight">callback</span>
+                </div>
+                <div class="code-block">
+const [filters, setFilters] = useState({ status: "all", sortBy: "name" })
+
+const handleStatusChange = (newStatus) => {
+  const updated = { ...filters, status: newStatus } <span class="comment">// Spread operator</span>
+  setFilters(updated)
+  onFilterChange?.(updated) <span class="comment">// Optional chaining</span>
+}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

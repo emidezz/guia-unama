@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Por Que React? Entendimento Técnico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header {
+            padding: 50px 80px;
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            color: #334155;
+        }
+
+        .content {
+            flex: 1;
+            padding: 50px 80px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .content-block {
+            border: 2px solid #0F172A;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .block-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563EB;
+            border: 2px solid #0F172A;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .block-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #0F172A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .block-content {
+            font-size: 14px;
+            font-weight: 400;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #2563EB;
+            font-weight: 900;
+        }
+
+        .success {
+            color: #10B981;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="title">Por Que React?</div>
+            <div class="subtitle">Entendimento Técnico do Framework</div>
+        </div>
+
+        <div class="content">
+            <div class="content-block">
+                <div class="block-header">
+                    <div class="block-icon"></div>
+                    <div class="block-title">O Que é React?</div>
+                </div>
+                <div class="block-content">
+                    <span class="highlight">Biblioteca JavaScript declarativa</span> que permite construir interfaces através de componentes reutilizáveis. Ao invés de manipular o DOM diretamente, React descreve como a UI deve parecer em um determinado estado. Quando o estado muda, React calcula automaticamente as mudanças necessárias.
+                </div>
+            </div>
+
+            <div class="content-block">
+                <div class="block-header">
+                    <div class="block-icon"></div>
+                    <div class="block-title">Como Funcionam Componentes?</div>
+                </div>
+                <div class="block-content">
+                    Componentes são <span class="highlight">funções JavaScript</span> que retornam JSX. Cada componente é isolado, reutilizável e recebe <span class="highlight">props</span> como entrada. Exemplo: <span class="success">CourseCard</span> recebe dados sobre uma disciplina e renderiza um card visual.
+                </div>
+            </div>
+
+            <div class="content-block">
+                <div class="block-header">
+                    <div class="block-icon"></div>
+                    <div class="block-title">Virtual DOM</div>
+                </div>
+                <div class="block-content">
+                    React utiliza uma representação em memória do DOM real. Quando o estado muda, React compara o novo Virtual DOM com o anterior (reconciliação) e aplica apenas as mudanças necessárias. Resultado: <span class="success">aplicações significativamente mais rápidas</span>.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

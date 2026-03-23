@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Por Que React Foi Escolhido?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep as required */
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header {
+            padding: 50px 60px 6px; /* keep top padding (50px), reduced bottom and sides */
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            color: #334155;
+        }
+
+        .content {
+            flex: 1;
+            padding: 12px 40px; /* reduced padding */
+            display: flex;
+            flex-direction: column;
+            gap: 10px; /* reduced gap */
+            overflow-y: auto;
+        }
+
+        .table-section {
+            border: 2px solid #0F172A;
+            overflow: hidden;
+        }
+
+        .table-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #FFFFFF;
+            background: #0F172A;
+            padding: 6px 10px; /* reduced padding */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th {
+            background: #F1F5F9;
+            border: 2px solid #0F172A;
+            padding: 6px; /* reduced padding */
+            font-weight: 900;
+            color: #0F172A;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            border: 2px solid #0F172A;
+            padding: 6px; /* reduced padding */
+            color: #334155;
+            font-weight: 400;
+        }
+
+        tr:nth-child(even) { background: #FFFFFF; }
+        tr:nth-child(odd)  { background: #F9FAFB; }
+
+        .react-row { background: #DBEAFE !important; }
+        .react-row td { font-weight: 900; color: #0F172A; }
+
+        .highlight { color: #2563EB; font-weight: 900; }
+        .success { color: #10B981; font-weight: 900; }
+
+        .reasons-section {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* single row to reduce vertical space */
+            gap: 10px;
+        }
+
+        .reason-item {
+            border: 2px solid #0F172A;
+            padding: 8px; /* reduced padding */
+        }
+
+        .reason-number {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #2563EB;
+            color: #FFFFFF;
+            border: 2px solid #0F172A;
+            text-align: center;
+            line-height: 24px;
+            font-weight: 900;
+            margin-right: 8px;
+            margin-bottom: 6px;
+        }
+
+        .reason-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: #0F172A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .reason-description {
+            font-size: 12px;
+            font-weight: 400;
+            color: #334155;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="title">Por Que React?</div>
+            <div class="subtitle">Comparação com Vue e Angular</div>
+        </div>
+
+        <div class="content">
+            <div class="table-section">
+                <div class="table-title">Comparação de Frameworks</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critério</th>
+                            <th>React</th>
+                            <th>Vue</th>
+                            <th>Angular</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="react-row">
+                            <td>Curva de Aprendizado</td>
+                            <td>Média</td>
+                            <td>Fácil</td>
+                            <td>Difícil</td>
+                        </tr>
+                        <tr>
+                            <td>Performance</td>
+                            <td class="highlight">Excelente</td>
+                            <td>Excelente</td>
+                            <td>Bom</td>
+                        </tr>
+                        <tr class="react-row">
+                            <td>Ecossistema</td>
+                            <td>Enorme</td>
+                            <td>Médio</td>
+                            <td>Completo</td>
+                        </tr>
+                        <tr>
+                            <td>Comunidade</td>
+                            <td class="highlight">Maior</td>
+                            <td>Crescente</td>
+                            <td>Estabelecida</td>
+                        </tr>
+                        <tr class="react-row">
+                            <td>Flexibilidade</td>
+                            <td>Alta</td>
+                            <td>Média</td>
+                            <td>Baixa</td>
+                        </tr>
+                        <tr>
+                            <td>Tamanho Bundle</td>
+                            <td>42KB</td>
+                            <td>33KB</td>
+                            <td>130KB</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="reasons-section">
+                <div class="reason-item">
+                    <div class="reason-number">1</div>
+                    <div class="reason-title">Componentes Reutilizáveis</div>
+                    <div class="reason-description">React incentiva decomposição em componentes pequenos e reutilizáveis. <span class="highlight">CourseCard</span> e <span class="highlight">CourseFilter</span> podem ser usados em múltiplos contextos.</div>
+                </div>
+
+                <div class="reason-item">
+                    <div class="reason-number">2</div>
+                    <div class="reason-title">Gerenciamento de Estado</div>
+                    <div class="reason-description">Hooks como <span class="highlight">useState</span> e <span class="highlight">useEffect</span> oferecem forma intuitiva de gerenciar estado sem boilerplate.</div>
+                </div>
+
+                <div class="reason-item">
+                    <div class="reason-number">3</div>
+                    <div class="reason-title">Performance Virtual DOM</div>
+                    <div class="reason-description">O Virtual DOM garante que apenas as partes que mudaram sejam atualizadas no DOM real. Crítico para aplicações com muitos componentes dinâmicos.</div>
+                </div>
+
+                <div class="reason-item">
+                    <div class="reason-number">4</div>
+                    <div class="reason-title">Comunidade e Ecossistema</div>
+                    <div class="reason-description">React tem a <span class="success">maior comunidade JavaScript</span>, significando mais bibliotecas, ferramentas, tutoriais e suporte.</div>
+                </div>
+
+                <div class="reason-item">
+                    <div class="reason-number">5</div>
+                    <div class="reason-title">Demonstração Técnica</div>
+                    <div class="reason-description">React é ideal para demonstrar conceitos avançados de JavaScript (arrow functions, desestruturação, array methods) e padrões modernos.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

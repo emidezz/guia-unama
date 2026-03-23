@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estruturas JavaScript Avançadas Utilizadas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header {
+            padding: 50px 80px 40px;
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            color: #334155;
+        }
+
+        .content {
+            flex: 1;
+            padding: 50px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #0F172A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2563EB;
+        }
+
+        .section-content {
+            font-size: 13px;
+            font-weight: 400;
+            color: #334155;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .code-block {
+            background: #F1F5F9;
+            border: 2px solid #0F172A;
+            padding: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #0F172A;
+            line-height: 1.4;
+            overflow-x: auto;
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: #2563EB;
+            font-weight: 900;
+        }
+
+        .success {
+            color: #10B981;
+            font-weight: 900;
+        }
+
+        .error {
+            color: #EF4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="title">Estruturas JavaScript Avançadas</div>
+            <div class="subtitle">Utilizadas no Guia do Estudante UNAMA</div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title">Arrow Functions</div>
+                <div class="section-content">
+                    Funções anônimas com sintaxe concisa. Usadas para handlers de eventos e callbacks.
+                </div>
+                <div class="code-block">
+const handleStatusChange = (status) => {
+  const updated = { ...filters, status }
+  setFilters(updated)
+  onFilterChange?.(updated)
+}
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Array Methods</div>
+                <div class="section-content">
+                    <span class="highlight">filter</span>, <span class="highlight">map</span>, <span class="highlight">sort</span> para processar dados.
+                </div>
+                <div class="code-block">
+// Filter
+let filtered = courses.filter(c =>
+  status === "all" ? true : c.status === status
+)
+
+// Sort
+filtered.sort((a, b) =>
+  a.title.localeCompare(b.title)
+)
+
+// Map
+{filteredCourses.map(c => (
+  &lt;CourseCard key={c.id} {...c} /&gt;
+))}
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Desestruturação</div>
+                <div class="section-content">
+                    Extrai valores de objetos de forma concisa.
+                </div>
+                <div class="code-block">
+// Props
+function CourseCard({
+  title, professor, students,
+  status, credits, onSelect
+}) { ... }
+
+// Estado
+const { status, sortBy } = filters
+const { label, className } = config
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Operador Ternário</div>
+                <div class="section-content">
+                    Renderização condicional compacta.
+                </div>
+                <div class="code-block">
+// Classe condicional
+className={
+  viewMode === "grid"
+    ? "grid grid-cols-2"
+    : "space-y-4"
+}
+
+// Progresso
+{status === "completed" ? "100%"
+  : status === "active" ? "65%"
+  : "0%"}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

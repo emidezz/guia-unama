@@ -1,0 +1,132 @@
+{
+  "project_info": {
+    "title": "Introdução - Guia do Estudante UNAMA",
+    "created": 1774193413.580621,
+    "last_updated": 1774193724.2402134,
+    "total_slides": 10
+  },
+  "slides": [
+    {
+      "id": "slide_1_intro",
+      "state": "edited",
+      "pageNum": 1
+    },
+    {
+      "id": "slide_2_react_why",
+      "state": "edited",
+      "pageNum": 2
+    },
+    {
+      "id": "slide_3_state_management",
+      "state": "edited",
+      "pageNum": 3
+    },
+    {
+      "id": "slide_4_javascript_structures",
+      "state": "edited",
+      "pageNum": 4
+    },
+    {
+      "id": "slide_5_dynamic_rendering",
+      "state": "edited",
+      "pageNum": 5
+    },
+    {
+      "id": "slide_6_architecture",
+      "state": "edited",
+      "pageNum": 6
+    },
+    {
+      "id": "slide_7_visual_demo",
+      "state": "edited",
+      "pageNum": 7
+    },
+    {
+      "id": "slide_8_code_demo",
+      "state": "edited",
+      "pageNum": 8
+    },
+    {
+      "id": "slide_9_why_react_choice",
+      "state": "edited",
+      "pageNum": 9
+    },
+    {
+      "id": "slide_10_conclusion",
+      "state": "edited",
+      "pageNum": 10
+    }
+  ],
+  "outline": [
+    {
+      "id": "slide_1_intro",
+      "title": "Introdução - Guia do Estudante UNAMA",
+      "summary": "Apresentação da aplicação React desenvolvida para gerenciar disciplinas e progresso acadêmico, com tecnologias utilizadas e objetivos do projeto.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_2_react_why",
+      "title": "Por Que React? Entendimento Técnico",
+      "summary": "Explicação de como React funciona, componentes reutilizáveis, Virtual DOM e vantagens para alta performance.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_3_state_management",
+      "title": "Gerenciamento de Estado com React Hooks",
+      "summary": "Demonstração de useState e useEffect para gerenciar estado, imutabilidade e otimização de performance.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_4_javascript_structures",
+      "title": "Estruturas JavaScript Avançadas Utilizadas",
+      "summary": "Arrow functions, array methods (map, filter, sort), desestruturação, operador ternário e optional chaining.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_5_dynamic_rendering",
+      "title": "Renderização Dinâmica e Interatividade",
+      "summary": "Como a UI muda em tempo real baseada em estado, fluxo completo de interação e feedback visual.",
+      "image_plan": "/home/ubuntu/screenshots/localhost_2026-03-22_11-28-24_7945.webp - This image clearly demonstrates the dynamic rendering and interactivity described in the slide, showing the filtered list of courses.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_6_architecture",
+      "title": "Arquitetura de Componentes",
+      "summary": "Estrutura hierárquica de componentes, CourseCard, CourseFilter e Home, com responsabilidades de cada um.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_7_visual_demo",
+      "title": "Demonstração Visual - Interface Completa",
+      "summary": "Visão geral da interface, componentes visuais principais, cores, badges e interatividade demonstrada.",
+      "image_plan": "/home/ubuntu/screenshots/localhost_2026-03-22_11-28-07_6235.webp - This image provides a comprehensive overview of the application's interface, matching the detailed description in the slide.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_8_code_demo",
+      "title": "Demonstração de Código - Estrutura JavaScript",
+      "summary": "Exemplos práticos de código: filtragem, renderização condicional, useState e manipulação de estado.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_9_why_react_choice",
+      "title": "Por Que React Foi Escolhido?",
+      "summary": "Comparação com Vue e Angular, razões técnicas da escolha, comunidade e ecossistema.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_10_conclusion",
+      "title": "Conclusão e Próximos Passos",
+      "summary": "Resumo do que foi implementado, conceitos técnicos demonstrados e possíveis extensões do projeto.",
+      "image_plan": "",
+      "slide_template_key": ""
+    }
+  ]
+}

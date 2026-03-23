@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração Visual - Interface Completa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header {
+            /* keep top padding for title consistency */
+            padding: 50px 80px 16px;
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .title { font-size: 48px; font-weight: 900; color: #0F172A; margin-bottom: 8px; }
+        .subtitle { font-size: 18px; font-weight: 400; color: #334155; }
+
+        .content {
+            flex: 1;
+            padding: 20px 80px; /* reduced vertical padding */
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .left-column {
+            border-right: 2px solid #0F172A;
+            padding-right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* reduced gap between items */
+        }
+
+        .component-item {
+            border: 2px solid #0F172A;
+            padding: 8px; /* decreased inner padding to save height */
+        }
+
+        .component-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: #FFFFFF;
+            background: #2563EB;
+            padding: 8px 12px;
+            margin: -12px -12px 8px -12px; /* slightly reduced negative margin */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .component-description {
+            font-size: 13px;
+            font-weight: 400;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .color-sample { display: inline-block; width: 16px; height: 16px; border: 1px solid #0F172A; margin-right: 8px; vertical-align: middle; }
+
+        .right-column { display: flex; align-items: center; justify-content: center; }
+
+        .screenshot {
+            width: 100%;
+            height: 420px; /* reduced to avoid making the right column taller than left */
+            object-fit: contain;
+            border: 2px solid #0F172A;
+        }
+
+        .highlight { color: #2563EB; font-weight: 900; }
+        .success { color: #10B981; font-weight: 900; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <div class="title">Demonstração Visual</div>
+            <div class="subtitle">Interface Completa do Guia do Estudante</div>
+        </div>
+
+        <div class="content">
+            <div class="left-column">
+                <div class="component-item">
+                    <div class="component-title">Cards de Estatísticas</div>
+                    <div class="component-description">
+                        Branco com sombra suave, ícone colorido, número grande. Exibem: Total de disciplinas, Em Andamento, Concluídas, Total de Créditos.
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <div class="component-title">Cards de Disciplina</div>
+                    <div class="component-description">
+                        Branco com borda cinza, badge colorido de status, informações estruturadas: título, professor, estudantes, créditos, dias da semana, barra de progresso.
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <div class="component-title">Botões de Filtro</div>
+                    <div class="component-description">
+                        <span class="highlight">Azul quando ativo</span>, cinza quando inativo. Transição suave entre estados. Filtros: Status (Todas, Em Andamento, Pendentes, Concluídas) e Ordenação (Nome, Professor, Estudantes).
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <div class="component-title">Badges de Status</div>
+                    <div class="component-description">
+                        <span class="color-sample" style="background: #10B981;"></span><span class="success">Verde</span> (Sucesso),
+                        <span class="color-sample" style="background: #f59e0b;"></span>Âmbar (Atenção),
+                        <span class="color-sample" style="background: #2563EB;"></span><span class="highlight">Azul</span> (Info),
+                        <span class="color-sample" style="background: #ef4444;"></span>Vermelho (Crítico).
+                    </div>
+                </div>
+
+                <div class="component-item">
+                    <div class="component-title">Barra de Progresso</div>
+                    <div class="component-description">
+                        <span class="highlight">Azul</span> para ativo (65%), <span class="success">verde</span> para completo (100%), cinza para pendente (0%).
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <img src="/home/ubuntu/screenshots/localhost_2026-03-22_11-28-07_6235.webp" alt="Interface do Guia do Estudante UNAMA" class="screenshot">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

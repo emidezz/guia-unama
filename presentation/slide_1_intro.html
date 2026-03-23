@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia do Estudante UNAMA - Aula 4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        /* Keep top padding (60px) to preserve title spacing, reduce bottom padding from 60px to 40px to save 20px */
+        .header-section {
+            padding: 60px 80px 40px;
+            border-bottom: 2px solid #0F172A;
+            background: #FFFFFF;
+        }
+
+        .title {
+            font-size: 64px;
+            font-weight: 900;
+            color: #0F172A;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 32px;
+            font-weight: 400;
+            color: #334155;
+            margin-bottom: 24px;
+        }
+
+        /* Content Section */
+        .content-section {
+            flex: 1;
+            padding: 60px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            border-bottom: 2px solid #0F172A;
+        }
+
+        .content-block {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .block-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .block-content {
+            font-size: 16px;
+            font-weight: 400;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #2563EB;
+            font-weight: 900;
+        }
+
+        /* Technologies Grid */
+        .tech-section {
+            padding: 40px 80px;
+            background: #FFFFFF;
+        }
+
+        .tech-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .tech-item {
+            background: #2563EB;
+            color: #FFFFFF;
+            padding: 12px 16px;
+            border: 2px solid #0F172A;
+            font-size: 14px;
+            font-weight: 900;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Accent Block */
+        .accent-block {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: #10B981;
+            border: 2px solid #0F172A;
+            top: 60px;
+            right: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="accent-block"></div>
+
+        <div class="header-section">
+            <div class="title">Guia do Estudante UNAMA</div>
+            <div class="subtitle">Aula 4: Alta Performance Web</div>
+        </div>
+
+        <div class="content-section">
+            <div class="content-block">
+                <div class="block-title">Objetivo</div>
+                <div class="block-content">
+                    Plataforma web em <span class="highlight">React</span> que demonstra princípios fundamentais de desenvolvimento front-end de alta performance. Gerencia disciplinas, monitora progresso acadêmico e oferece experiência intuitiva para estudantes.
+                </div>
+            </div>
+
+            <div class="content-block">
+                <div class="block-title">Recursos Implementados</div>
+                <div class="block-content">
+                    ✓ 2 componentes reutilizáveis<br>
+                    ✓ Gerenciamento de estado<br>
+                    ✓ Renderização dinâmica<br>
+                    ✓ Interação com usuário<br>
+                    ✓ Design responsivo
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-section">
+            <div class="tech-title">Tecnologias Utilizadas</div>
+            <div class="tech-grid">
+                <div class="tech-item">React 19.2</div>
+                <div class="tech-item">TypeScript</div>
+                <div class="tech-item">Vite 7.1</div>
+                <div class="tech-item">TailwindCSS 4.1</div>
+                <div class="tech-item">shadcn/ui</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
